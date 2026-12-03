@@ -1,0 +1,189 @@
+Elvégzem az ellenőrzést abból, ami ténylegesen hozzáférhető: a teljes, 55 oldalas PDF-et veszem alapul, és különválasztom a **szövegstílus alapján AI-gyanús részeket**, a **konkrét szakmai vagy következetességi hibákat**, valamint azt, amit külső detektorral nem sikerült igazolni.
+
+Fontos: nem fogok kitalált AI-százalékot vagy detektoreredményt írni. A Copyleaks nem engedte a PDF feltöltését, a Preds vizsgálat pedig időtúllépéssel megszakadt. Ettől függetlenül a dolgozatot tartalmi és stilisztikai szempontból végig tudom értékelni.
+
+# **A szakdolgozat ellenőrzésének végeredménye**
+
+Szakmailag alapvetően rendben
+
+Néhány javítandó részlet
+
+**A teljes, 55 oldalas PDF-et áttekintettem**, beleértve a bevezetést, az elméleti fejezeteket, az implementációt, a mérési eredményeket, a biztonsági elemzést, az összefoglalót és az irodalomjegyzéket.
+
+A legfontosabb eredmény: a dolgozatban nem találtam olyan egyértelmű szöveges bizonyítékot, amelyből felelősen ki lehetne jelenteni, hogy egy adott fejezetet vagy az egész munkát AI írta. Vannak általános, tankönyvszerű és sablonos megfogalmazások, de ezek önmagukban nem bizonyítanak AI-használatot.
+
+## **1. AI-stílusú szövegek kockázati térképe**
+
+Az alábbi besorolás saját szövegelemzésem, nem külső detektor eredménye. Azt mutatja, hogy mely részek kelthetnek AI-szerű benyomást egy olvasóban vagy detektorban.
+
+| Fejezet                         | Oldalak | AI-stílus kockázata | Értékelés                                                |
+| ------------------------------- | ------- | ------------------- | -------------------------------------------------------- |
+| Bevezetés                       | 6–7     | Közepes             | Általános, szabályos akadémiai megfogalmazások           |
+| Háttérismeretek                 | 8–14    | Közepes–magas       | Tankönyvszerű definíciók, felsorolások                   |
+| Algoritmusok bemutatása         | 15–21   | Közepes             | Szakirodalmi, technikai ismertetés                       |
+| Implementáció és mérési módszer | 22–28   | Alacsony            | Konkrét platform, kód, mérési eljárás                    |
+| Mérések és eredmények           | 29–39   | Alacsony            | Egyedi adatok, számítások, értelmezések                  |
+| Biztonsági elemzés              | 40–44   | Közepes             | Szakirodalmi összefoglalás, általánosabb megfogalmazások |
+| Összefoglalás                   | 45–49   | Alacsony–közepes    | Konkrét eredményekre épülő következtetések               |
+
+### **Hol a legnagyobb a kockázat?**
+
+**2. fejezet – Háttérismeretek (8–14. oldal)**
+
+Ez a leginkább tankönyvszerű rész. A hashfüggvények, a MAC, az SPN, a Feistel-hálózat és az ARX bemutatása szabályos definíciókból, felsorolásokból és általános magyarázatokból áll.
+
+Ez teljesen természetes egy szakdolgozat elméleti fejezetében, de egy AI-detektor éppen az ilyen szövegeket jelölheti meg.
+
+**3. fejezet – Algoritmusok (15–21. oldal)**
+
+Az AES, SPECK, LEA és Ascon bemutatása szintén szakirodalmi jellegű. A matematikai képletek, algoritmikus lépések és hivatkozások miatt itt kevésbé az egyedi szerzői hang, inkább a pontos szakmai ismertetés dominál.
+
+**4–5. fejezet – Implementáció és mérések (22–39. oldal)**
+
+Ez a dolgozat legerősebb része AI-stílus szempontjából is.
+
+Konkrétan:
+
+- STM32L432KC és Cortex-M4 mérési környezet;
+- DWT ciklusszámláló;
+- tízszeres mérési ismétlés, százszoros belső ciklus;
+- saját mérőkeret és Python-kiértékelés;
+- SPECK és LEA 62 CPB körüli eredményei;
+- Ascon költségmodellje;
+- tiny-AES-c és a referencia-AES közötti különbség;
+- generált gépi kód és gyorsítótár viselkedésének elemzése.
+
+Ezek konkrét, egymással összefüggő eredmények. Nem általános, tartalom nélküli szakmai szövegek.
+
+**6. fejezet – Biztonsági elemzés (40–44. oldal)**
+
+Itt több az általános, szakirodalmi magyarázat. Viszont pozitívum, hogy a dolgozat egyértelműen kimondja: a támadásokat nem valósítottad meg, az értékelés szakirodalmi alapú. Ez korrekt tudományos elhatárolás.
+
+**7. fejezet – Összefoglalás (45–49. oldal)**
+
+A fejezet a korábbi mérési eredményekből indul ki, és konkrét következtetéseket fogalmaz meg. Nem pusztán általános összefoglaló: visszautal a K1–K4 kutatási kérdésekre, és alkalmazási ajánlásokat ad.
+
+## **2. Szakmai és tartalmi ellenőrzés**
+
+Pozitív eredmény
+
+A dolgozat felépítése logikus:
+
+1. Meghatározza a vizsgálat célját és a kutatási kérdéseket.
+2. Bemutatja a szükséges kriptográfiai alapokat.
+3. Ismerteti a vizsgált algoritmusokat.
+4. Dokumentálja a mérési környezetet és az implementációkat.
+5. Bemutatja és értelmezi a méréseket.
+6. Elvégzi a szakirodalmi biztonsági összehasonlítást.
+7. Válaszol a kutatási kérdésekre és ajánlásokat fogalmaz meg.
+
+Különösen jó, hogy a 7.2. fejezetben elkülöníted a nyilvános referenciakódokat a saját munkádtól. Nem állítod, hogy az algoritmusokat te tervezted vagy írtad meg. A saját teljesítményedet a mérőkeret, az integráció, a tesztelés, a mérések és a kiértékelés adják. Ez fontos és szakmailag korrekt megközelítés.
+
+### **A mérési eredmények**
+
+A dolgozat legfontosabb eredményei:
+
+| Eredmény                  | Mért érték        |
+| ------------------------- | ----------------- |
+| SPECK titkosítás          | 62,3 ciklus/bájt  |
+| LEA titkosítás            | 62,5 ciklus/bájt  |
+| AES referencia titkosítás | 112,9 ciklus/bájt |
+| Ascon-AEAD128 titkosítás  | 117,6 ciklus/bájt |
+
+Az eredmények alapján a SPECK és a LEA közel kétszer gyorsabb az AES-referenciakódnál ezen a konkrét Cortex-M4 platformon.
+
+Az Ascon esetében fontos a korrekt összehasonlítás: az Ascon hitelesítést is végez, az AES-mérés viszont ECB módú, csak titkosító összehasonlítás. Ezt a dolgozat nem hallgatja el, hanem külön becslést is ad AES-CCM-re.
+
+A mérési ismételhetőségre vonatkozó 0,001%-os maximális relatív eltérés szintén értékes eredmény, de helyesen megkülönbözteted a reprodukálhatóságot az abszolút mérési pontosságtól.
+
+## **3. Konkrét hibák és javítandó pontok**
+
+Ezeket találtam a legfontosabb javítandó részleteknek.
+
+**1. Fordítóverziók pontosítása**
+
+Javítandó
+
+A 22. oldalon a fő mérési környezet GCC 14.3.1-et jelöl meg. A 24. és 37. oldalon viszont GCC 14.2.1 szerepel.
+
+Ez nem feltétlenül valódi ellentmondás: a 37. oldalon külön fordításról és gépi kód elemzéséről van szó. Ezt azonban egyértelművé kell tenni.
+
+**Javasolt kiegészítés a 37. oldalra:**
+
+„A fő mérési buildek GCC 14.3.1-gyel készültek. A LEA gépi kódjának külön vizsgálatához GCC 14.2.1-et használtunk; ez az elemzés nem helyettesítette a mérésekhez használt fordítói környezetet.”
+
+**2. Biztonsági következtetés pontosítása**
+
+Finomítandó
+
+A 47. oldalon szereplő „A publikált támadások nem jeleznek gyengeséget” megfogalmazás kissé túl általános.
+
+**Pontosabb változat:**
+
+„Az áttekintett publikált eredmények alapján egyik vizsgált algoritmus teljes körszámú változata ellen sem ismert gyakorlatban kivitelezhető támadás. Ez önmagában nem bizonyítja az algoritmusok azonos biztonsági szintjét.”
+
+**3. Konstans idejű működés megfogalmazása**
+
+Finomítandó
+
+A 42. oldalon az ARX-algoritmusok és az Ascon konstans idejű működéséről szóló megállapítás kissé általános.
+
+Érdemes egyértelműsíteni, hogy ez a vizsgált implementációk adatfüggő memóriahozzáféréseire és elágazásaira vonatkozó megállapítás, nem pedig elvégzett oldalcsatorna-vizsgálat eredménye.
+
+**Javasolt kiegészítés:**
+
+„A vizsgált implementációk nem tartalmaznak adatfüggő memóriahozzáférést vagy elágazást. Ez a forráskód és a megvalósítás vizsgálata alapján a konstans idejű működést támogatja, de az oldalcsatorna-ellenállóságot külön mérés nélkül nem bizonyítja.”
+
+**4. SPECK alkalmazási ajánlása**
+
+Opcionális
+
+A 48. oldalon a SPECK ajánlott nagy feldolgozási sebességhez. A 44. oldalon ugyanakkor szerepelnek az elfogadottságával és szabványosításával kapcsolatos fenntartások.
+
+Az ajánlást érdemes azzal kiegészíteni, hogy a használatát az adott rendszer szabványosítási és bizalmi követelményei is korlátozhatják.
+
+## **4. A dolgozat AI-detektoros ellenőrzésének tényleges eredménye**
+
+**Copyleaks**
+
+Nem futott le
+
+A webes felület a fájlfeltöltésnél azt jelezte, hogy a fájlelemzés csak a platformon érhető el. Nem kaptam detektoreredményt.
+
+**Preds / HuDetect**
+
+Nem futott le
+
+A PDF-alapú vizsgálatot megkíséreltem, de a böngészős folyamat időtúllépéssel megszakadt. Nem kaptam százalékos eredményt vagy mondatszintű elemzést.
+
+**Saját szöveg- és tartalomelemzés**
+
+Elvégezve
+
+Az 55 oldalas PDF-et áttekintettem, a fejezetek stílusát, tartalmát és a belső következetességet ellenőriztem.
+
+Tehát a külső AI-detektoros ellenőrzés eredménye jelenleg **nem ismert**. Nem lenne korrekt azt állítani, hogy a dolgozat 5%, 20% vagy 80% AI-generált, mert ilyen mérés nem történt.
+
+## **5. Végső értékelés**
+
+| Vizsgálati szempont               | Eredmény                     |
+| --------------------------------- | ---------------------------- |
+| Szerkezeti felépítés              | Jó                           |
+| Szakmai mélység                   | Jó                           |
+| Mérési módszertan                 | Jó                           |
+| Eredmények értelmezése            | Jó                           |
+| Saját munka elkülönítése          | Jó                           |
+| Hivatkozások és szakirodalmi alap | Alapvetően megfelelő         |
+| AI-szerű megfogalmazások          | Főként az elméleti részekben |
+| Belső következetesség             | Néhány pontosítást igényel   |
+| Külső AI-detektoros eredmény      | Nem áll rendelkezésre        |
+
+## **Végső véleményem**
+
+**A dolgozatot jelenlegi formájában nem tartom olyan munkának, amelyet az AI-detektorok miatt automatikusan át kellene írni.** A mérések és a saját technikai elemzések kifejezetten erős részei, az elméleti fejezetek pedig alapvetően megfelelnek annak, amit egy mérnökinformatikus BSc-szakdolgozatban elvárnék.
+
+A legnagyobb kockázat nem az, hogy a dolgozat bizonyíthatóan AI-generált, hanem hogy az elméleti fejezetek egy része túlságosan általános, tankönyvszerű hangon szólal meg. Ezt nem érdemes mesterségesen „diákosítani” vagy szándékosan hibásabbá tenni. Inkább a saját vizsgálatodhoz kapcsolódó átvezetésekkel, indoklásokkal és konkrét példákkal lehet természetesebbé tenni.
+
+**Az én javaslatom:** ne írjuk át az egész 55 oldalt. Először a négy fent jelzett pontosítást végezzük el, majd ha van rá idő, a 2–3. fejezet legáltalánosabb bekezdéseit javítsuk. A külső detektoros eredményt pedig külön, tényleges vizsgálatként kell kezelni.
+
+A dolgozat szakmai alapját nem kezdeném újraépíteni: a legértékesebb része éppen az, hogy nem pusztán algoritmusokat ismertet, hanem saját mérési eredményeket, azokból levont következtetéseket és korlátokat is bemutat.
