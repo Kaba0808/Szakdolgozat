@@ -1,0 +1,2 @@
+KISA: 블록암호 LEA 소스코드 (v1.3), LEA_C_Standalone_src.zip / src/
+Tukor: https://github.com/jinahya/kisa-lea (doc/)

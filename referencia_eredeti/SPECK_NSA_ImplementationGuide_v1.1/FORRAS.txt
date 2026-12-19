@@ -1,0 +1,4 @@
+NSA, "SIMON and SPECK Implementation Guide", v1.1 (2019), 6. fejezet: SPECK128 Reference Code
+https://nsacyber.github.io/simon-speck/implementations/ImplementationGuide1.1.pdf
+(licenc: LICENSE.md, CC0 1.0)
+A kod csak a PDF-ben jelenik meg, kulon forrasfajl nincs.

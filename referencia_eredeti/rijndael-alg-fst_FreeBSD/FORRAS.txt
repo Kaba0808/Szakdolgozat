@@ -1,0 +1,2 @@
+rijndael-alg-fst.c v3.0 (Rijmen, Bosselaers, Barreto; public domain), a FreeBSD forrasaban megorzott peldany
+https://github.com/freebsd/freebsd-src, sys/crypto/rijndael/ (letoltve: 2026-12-14)
